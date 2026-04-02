@@ -1,21 +1,25 @@
 mysql:
-  username: root
-  password: root
-  host: "127.0.0.1"
-  port: 3360
-  db: "test"
+  host: ""
+  port: 3306
+  username: ""
+  password: ""
+
+databases:
+  - name: ""
+    tables: "*"      # * 表示备份全部表，或 "table1,table2,table3"
+
 log:
   level: "debug"
   filename: "info.log"
   max_size: 10
   max_age: 30
   max_backups: 7
+
 back:
-  back_dir: "D:/back" # 备份目录
-  zap_dir: "data" # 备份文件存放目录
-  count: 5 # 最大只保留多少个备份文件
-  max_goroutine_count: 200 # 最大并发数
-  timer: "*/20 * * * * ?" # 程序多久执行一次
-#  timer: "0 10 2 * * ? " # 程序多久执行一次 每天凌晨2点10分执行
-  file_name: "tables.txt"
-  password: "" # 加密前缀，如果为空，则不加密，如果设置，则最终密码为 密码+压缩包生成时间如：xxx20221227
+  is_run: 1
+  back_dir: "D:/back"
+  zap_dir: "data"
+  count: 5
+  max_goroutine_count: 200
+  timer: "*/20 * * * * ?"
+  password: ""
